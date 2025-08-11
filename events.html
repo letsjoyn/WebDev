@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events - Regional Events Hub</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Urbanist, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+      background: linear-gradient(135deg, #5f515c 0%, #b6b4b2 38%, #b482b4 58%, #a296a2 84%, #988596 100%);
+  color: #fff;
+  padding-top: 70px;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #000;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  background: #000;
+  padding: 15px;
+  width: 200%;
+}
+nav a {
+  color: #fff;
+  margin-right: 78px;
+  text-decoration: none;
+  font-size: 16px;
+}
+#home {
+  margin-left: 17px;
+}
+nav input[type="search"] {
+  height: 40px;
+  border-radius: 2px;
+  width: 400px;
+  border: none;
+  padding-left: 8px;
+  margin-left: 35px;
+}
+#ltext {
+  margin-left: 10px;
+  color: #fff;
+}
+#lang {
+  height: 30px;
+}
+
+/* Events Page Content */
+.events-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  flex: 1;
+}
+.events-main h1 {
+  text-align: center;
+  font-size: 2.2em;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #de24a3;
+}
+.events-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.event-card {
+  background: #111;
+  border: 1px solid #222;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.event-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+}
+.event-card h3 {
+  font-size: 1.3em;
+  color: #de24a3;
+  margin-bottom: 10px;
+}
+.event-date, .event-location {
+  font-size: 0.95em;
+  color: #ccc;
+  margin-bottom: 6px;
+}
+.event-description {
+  font-size: 0.95em;
+  color: #ddd;
+  margin-bottom: 12px;
+}
+.register-btn {
+  background: #ffd700;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  font-size: 0.95em;
+  cursor: pointer;
+  align-self: flex-start;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.25s ease;
+}
+.register-btn:hover {
+  background: #e6c200;
+}
+
+/* Footer */
+footer p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #111;
+  height: 70px;
+  color: #ffd700;
+  font-weight: 600;
+  margin: 0;
+  margin-top: 350px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav input[type="search"] {
+    margin-left: 0;
+    margin-top: 10px;
+    width: 100%;
+  }
+  #ltext, #lang {
+    margin-top: 10px;
+  }
+}
+
+/* ==== Custom Form Styling ==== */
+.custom-form-container {
+    margin: 100px auto 30px auto;
+    padding: 20px 25px;
+    max-width: 800px;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+.custom-form-label {
+    flex: 1 1 250px;
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+    color: #de24a3;
+}
+.custom-form-input, 
+.custom-form-select {
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: #fff;
+    color: #000;
+}
+.custom-form-button {
+    background: #de24a3 ;
+    color: #000;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+    flex: 1 1 150px;
+}
+.custom-form-button:hover {
+    background: #fff;
+}
+@media (max-width: 600px) {
+    .custom-form-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+</style>
+</head>
+
+<body>
+<header>
+       <nav>
+            <a href="index.html" id="home">Home</a>
+            <a href="about.html">About</a>
+            <a href="events.html">Register</a>
+            <a href="signup.html">Sign-up</a>
+            <a href="participants.html">Participants</a>
+            <a href="contact.html">Contact Us</a>
+            <form action="">
+                <input type="search" placeholder="Search here">
+            </form>
+            <p id="ltext">Language:</p><pre>  </pre>
+            <select name="" id="lang"> 
+                <option value="">ENGLISH</option>
+                <option value="">SPANISH</option>
+                <option value="">CHINESE</option>
+            </select>
+        </nav>
+    </header>
+
+<form class="custom-form-container" id="custom-registration">
+    <label class="custom-form-label">Name:
+        <input type="text" class="custom-form-input" id="custom-name" required>
+    </label>
+
+    <label class="custom-form-label">Email:
+        <input type="email" class="custom-form-input" id="custom-email" required>
+    </label>
+
+    <label class="custom-form-label">Select Event:
+        <select class="custom-form-select" id="custom-event">
+            <option value="ICARES 2025">ICARES 2025</option>
+            <option value="Into the AI-Verse">Into the AI-Verse</option>
+            <option value="Udbhav 2025 Volunteer Meet">Udbhav 2025 Volunteer Meet</option>
+            <option value="Cultural Celebration by NSS RIT">Cultural Celebration by NSS RIT</option>
+            <option value="Seminar on Applications of Finite Element Analysis">Seminar on Applications of Finite Element Analysis</option>
+            <option value="Workshop on Success Paradigm">Workshop on Success Paradigm</option>
+
+
+        </select>
+    </label>
+
+    <button type="submit" class="custom-form-button" id="custom-submit" >Register</button>
+</form>
+
+<footer>
+    <p style="display: flex; justify-content: center; align-items: center; background-color: #111; height: 70px; color: white;"> 
+        &copy; Made by Nayvedya Shrivastava and Paarth Jain
+    </p>
+</footer>
+
+
+<script>
+document.getElementById("custom-registration").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("custom-name").value.trim();
+    let email = document.getElementById("custom-email").value.trim();
+    let event = document.getElementById("custom-event").value;
+
+    if (!name || !email) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    let participants = JSON.parse(localStorage.getItem("participants")) || [];
+    participants.push({ name, email, event });
+    localStorage.setItem("participants", JSON.stringify(participants));
+
+    alert("You have successfully registered!");
+    this.reset();
+});
+</script>
+
+<script>
+  // Get current filename (e.g. 'about.html')
+  let currentPage = window.location.pathname.split("/").pop();
+
+  // Get all nav links
+  let navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    // If link's href ends with the current page, add 'active'
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+</script>
+
+
+</body>
+</html>

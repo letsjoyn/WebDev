@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="mixkit-people-dancing-at-a-night-club-4344-full-hd (1).mp4" >
+    </video>
+
+   
+    <header>
+       <nav>
+            <a href="index.html" id="home">Home</a>
+            <a href="about.html">About</a>
+            <a href="events.html">Register</a>
+            <a href="signup.html">Sign-up</a>
+            <a href="participants.html">Participants</a>
+            <a href="contact.html">Contact Us</a>
+            <form action="">
+                <input type="search" placeholder="Search here">
+            </form>
+            <p id="ltext">Language:</p><pre>  </pre>
+            <select name="" id="lang"> 
+                <option value="">ENGLISH</option>
+                <option value="">SPANISH</option>
+                <option value="">CHINESE</option>
+            </select>
+
+
+        </nav>
+    </header>
+    
+    <main class="homepage-content">
+        <section class="hero">
+            <h1>Welcome to Your Regional Events Hub</h1>
+            <p>Discover exciting events, connect with your community, and register to join the fun!</p>
+        </section>
+
+      
+        <section class="events-list">
+            <h2>Upcoming Events:</h2>
+            
+            <div class="event-card">
+                <h3>ICARES 2025 - International Conference on Applied Research in Engineering Sciences</h3>
+                <p><strong>Date:</strong> August 20, 2025</p>
+                <p><strong>Location:</strong> Apex Block Auditorium</p>
+                <p> A multidisciplinary conference providing a platform for researchers, academicians, and industry experts.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Into the AI-Verse – A Beginner’s Guide to Agentic AI</h3>
+                <p><strong>Date:</strong> September 5, 2025</p>
+                <p><strong>Location:</strong>DES High tech Seminar Hallr</p>
+                <p>An exciting seminar for students eager to explore Artificial Intelligence basics, practical applications.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Udbhav 2025 Volunteer Meet</h3>
+                <p><strong>Date:</strong> September 15, 2025</p>
+                <p><strong>Location:</strong> ESB Seminar Hall 1</p>
+                <p>The kickoff volunteer meeting for Udbhav, the annual intercollegiate cultural festival at MSRIT.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Cultural Celebration by NSS RIT</h3>
+                <p><strong>Date:</strong> September 15, 2025</p>
+                <p><strong>Location:</strong> ESB Seminar Hall 1</p>
+                <p>A celebration of culture, creativity, and community organized by the National Service Scheme team.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Seminar on Applications of Finite Element Analysis for Engineering Design</h3>
+                <p><strong>Date:</strong> September 15, 2025</p>
+                <p><strong>Location:</strong> DES Seminar Hall </p>
+                <p> A technical seminar focusing on the practical uses of Finite Element Analysis (FEA) in engineering design.</p>
+            </div>
+
+            <div class="event-card">
+                <h3>Workshop on Success Paradigm for Managerial Excellence</h3>
+                <p><strong>Date:</strong> September 15, 2025</p>
+                <p><strong>Location:</strong> ESB Seminar Hall 2</p>
+                <p>A professional development workshop aimed at enhancing managerial skills and leadership qualities .</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p style="display: flex; justify-content: center; align-items: center; background-color: #111; height: 70px;"> 
+            &copy; Made by Nayvedya Shrivastava and Paarth Jain
+        </p>
+    </footer>
+
+    <script>
+
+  let currentPage = window.location.pathname.split("/").pop();
+
+ 
+  let navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="signup.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <nav>
+      <a href="index.html" id="home">Home</a>
+            <a href="about.html">About</a>
+            <a href="events.html">Events</a>
+             <a href="signup.html">Sign-up</a>
+            <a href="contact.html">Contact Us</a>
+        <form action="">
+            <input type="search" placeholder="Search here">
+        </form>
+
+         <p id="ltext">Language:</p><pre>  </pre>
+
+         <select name="" id="lang">
+                 <option value="">ENGLISH</option>
+            <option value="">SPANISH</option>
+            <option value="">CHINESE</option>
+
+            </select>
+    </nav>
+</header>
+
+<style>
+    body{
+      background: linear-gradient(135deg, #5f515c 0%, #b6b4b2 38%, #b482b4 58%, #a296a2 84%, #988596 100%);
+
+    }
+</style>
+
+<header>
+       <nav>
+            <a href="index.html" id="home">Home</a>
+            <a href="about.html">About</a>
+            <a href="events.html">Register</a>
+            <a href="signup.html">Sign-up</a>
+            <a href="participants.html">Participants</a>
+            <a href="contact.html">Contact Us</a>
+            <form action="">
+                <input type="search" placeholder="Search here">
+            </form>
+            <p id="ltext">Language:</p><pre>  </pre>
+            <select name="" id="lang"> 
+                <option value="">ENGLISH</option>
+                <option value="">SPANISH</option>
+                <option value="">CHINESE</option>
+            </select>
+        </nav>
+    </header>
+
+<section class="signup-fullscreen">
+    <div class="signup-box">
+        <h1>Create Your Account</h1>
+
+        <form class="signup-form" action="#" method="post">
+            <div class="input-group">
+                <label for="contact">Email or Phone</label>
+                <input type="text" id="contact" name="contact"
+                       placeholder="Enter your email OR phone number"
+                       required />
+            </div>
+
+            <div class="input-group otp-group">
+                <label for="otp">Enter OTP</label>
+                <input type="text" id="otp" name="otp" maxlength="6" placeholder="6-digit OTP" required />
+                <small class="note">We will send an OTP to your email or phone</small>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign Up</button>
+        </form>
+
+        
+    </div>
+</section>
+
+<footer>
+  <pre>      
+
+
+  </pre><p style="display: flex; justify-content: center; align-items: center; background-color: #111; height: 70px;;"> &copy; Made by Nayvedya Shrivastava and Paarth Jain</p>
+</footer>
+
+<script>
+  // Get current filename (e.g. 'about.html')
+  let currentPage = window.location.pathname.split("/").pop();
+
+  // Get all nav links
+  let navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    // If link's href ends with the current page, add 'active'
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+</script>
+
+
+</body>
+</html>

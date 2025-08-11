@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participants - EventHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+     <video autoplay muted loop playsinline id="bg-video">
+        <source src="34411-402333375.mp4" >
+    </video>
+
+    <audio src="gta_san_andreas.mp3" autoplay loop ></audio>
+ <header>
+       <nav>
+            <a href="index.html" id="home">Home</a>
+            <a href="about.html">About</a>
+            <a href="events.html">Register</a>
+            <a href="signup.html">Sign-up</a>
+            <a href="participants.html">Participants</a>
+            <a href="contact.html">Contact Us</a>
+            <form action="">
+                <input type="search" placeholder="Search here">
+            </form>
+            <p id="ltext">Language:</p><pre>  </pre>
+            <select name="" id="lang"> 
+                <option value="">ENGLISH</option>
+                <option value="">SPANISH</option>
+                <option value="">CHINESE</option>
+            </select>
+        </nav>
+    </header>
+    
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Event</th>
+        </tr>
+    </thead>
+    <tbody id="participantsTable">
+    </tbody>
+</table>
+
+ <footer>
+        <p style="display: flex; justify-content: center; align-items: center; background-color: #111; height: 70px; margin-top:500px ;"> 
+            &copy; Made by Nayvedya Shrivastava and Paarth Jain
+        </p>
+    </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const tableBody = document.getElementById("participantsTable");
+    const participants = JSON.parse(localStorage.getItem("participants")) || [];
+
+    if (participants.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 3;
+        cell.textContent = "No participants registered yet.";
+        cell.style.textAlign = "center";
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+    } else {
+        participants.forEach(participant => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${participant.name}</td>
+                <td>${participant.email}</td>
+                <td>${participant.event}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+});
+</script>
+
+<script>
+  // Get current filename (e.g. 'about.html')
+  let currentPage = window.location.pathname.split("/").pop();
+
+  // Get all nav links
+  let navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    // If link's href ends with the current page, add 'active'
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+</script>
+
+
+</body>
+</html>
