@@ -65,7 +65,21 @@
   </pre><p style="display: flex; justify-content: center; align-items: center; background-color: #111; height: 70px;;">&copy; Made by Nayvedya Shrivastava and Paarth Jain</p>
 </footer>
 
+      <script>
+
+  let currentPage = window.location.pathname.split("/").pop();
+
+ 
+  let navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+    }
+  });
+</script>
 
   
 </body>
 </html>
+
